@@ -1,24 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "./analytics";
 
 // Bricolage Grotesque for headings and the wordmark (matches getbrian.xyz), DM Sans for body. Geist Mono
 // stays for the diff gutters, similarity figures and file paths — that's a
 // functional need, not brand type.
-// Variable font: no `weight` list, so 600-800 all come from one file. The opsz
-// axis is what gives it the tight display cut at large sizes.
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["opsz"],
+// Self-hosted on purpose: do not go back to next/font/google. It hashes the CSS
+// that Google returns into the class name, and the server and client compiles
+// fetch it separately, so two different responses leave <html> with classes the
+// stylesheet never defines.
+// Latin files from @fontsource-variable; licences are in ./fonts.
+// Variable font, so 600-800 all come from one file. The opsz axis is what gives
+// it the tight display cut at large sizes.
+const bricolage = localFont({
+  src: "./fonts/bricolage-grotesque-latin-opsz-normal.woff2",
+  weight: "200 800",
   variable: "--font-heading",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+// One variable file, declared as three faces so that font-semibold (600) keeps
+// resolving to 700.
+const dmSans = localFont({
+  src: [
+    { path: "./fonts/dm-sans-latin-wght-normal.woff2", weight: "400" },
+    { path: "./fonts/dm-sans-latin-wght-normal.woff2", weight: "500" },
+    { path: "./fonts/dm-sans-latin-wght-normal.woff2", weight: "700" },
+  ],
   variable: "--font-dm-sans",
   display: "swap",
 });
